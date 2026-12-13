@@ -6,7 +6,9 @@ import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/
 import { ArrowLeft, SlidersHorizontal, Menu, BarChart3 } from 'lucide-react';
 import { FanModusProvider, useFanModus, useFanModusClock } from '@/context/FanModusContext';
 import { supabase } from '@/lib/supabase';
+import { LOTTERY_ENABLED } from '@/lib/config';
 import { SoundProvider } from '@/context/SoundContext';
+import { useSound } from '@/context/SoundContext';
 import { motionSettings, AUTO_SHARE } from '@/lib/motion';
 import { BvbMenu } from './screens/BeforeMatch';
 import HowItWorks from './screens/HowItWorks';
@@ -53,8 +55,10 @@ function AppContent({
     storageWarning,
     match,
     supabaseAuthReady,
-    supabaseUserId
+    supabaseUserId,
+    resetFlow
   } = useFanModus();
+  const sound = useSound();
   const [overlay, setOverlay] = useState(null);
   const [lockedAt, setLockedAt] = useState(null);
   const [welcomeBack, setWelcomeBack] = useState(null);
@@ -97,6 +101,19 @@ function AppContent({
     setWelcomeBack(null);
     setOverlay(null);
   }, []);
+  const startOver = useCallback(() => {
+    demoPreview.current = false;
+    activating.current = false;
+    shareOpened.current = false;
+    setOverlay(null);
+    setLockedAt(null);
+    setWelcomeBack(null);
+    setSlideTarget(null);
+    setNetworkRetry(false);
+    setDrawStatus(null);
+    sound.stop();
+    resetFlow();
+  }, [sound, resetFlow]);
   const screen = session.currentScreen;
   const matchId = match?.id;
   const canAdvanceTime = ['activating', 'activated', 'kickoff', 'first', 'halftime', 'second', 'fulltime', 'collecting'].includes(screen);
@@ -175,7 +192,7 @@ function AppContent({
     return () => clearTimeout(id);
   }, [overlay]);
   useEffect(() => {
-    if (screen !== 'prize') return undefined;
+    if (!LOTTERY_ENABLED || screen !== 'prize') return undefined;
 
     let active = true;
     queueMicrotask(() => {
@@ -317,6 +334,7 @@ function AppContent({
       </div>}
       {ready && session.demoMode && toolsHost && createPortal(<div className="demo-toolbar">
         <button className="demo-toggle" onClick={() => setOverlay('demo')} aria-label="Open demo controls"><SlidersHorizontal size={15} /> DEMO</button>
+        <button className="demo-win" type="button" onClick={startOver}>↺ Start forfra</button>
         <button onClick={() => showDemoState('connection')}>Error state 1</button>
         <button onClick={() => showDemoState('connection-alt')}>Error state 2</button>
         <button onClick={() => showDemoState('activation-error')}>Error state 3</button>
@@ -413,6 +431,7 @@ function EntrySubmission({ active, matchId, authReady, userId }) {
   const pendingSubmission = useRef(null);
 
   useEffect(() => {
+    if (!LOTTERY_ENABLED) return;
     if (active && !collectingRun.current) {
       collectingRun.current = true;
       pendingSubmission.current = { matchId, entries };
