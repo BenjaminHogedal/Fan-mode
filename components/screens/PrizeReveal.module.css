@@ -1,6 +1,7 @@
 .club { position: absolute; left: 148.5px; top: 54px; width: 93px; height: 93px; }
 .title { position: absolute; left: 0; top: 169px; width: 390px; margin: 0; color: #fff; font-family: var(--font-display), sans-serif; font-size: 40px; font-weight: 400; line-height: normal; letter-spacing: 0; text-align: center; }
 .instructions { position: absolute; left: 0; top: 225px; width: 390px; margin: 0; color: #ffffffbf; font-size: 16px; font-weight: 400; line-height: 19px; text-align: center; }
+.drawStatus { left: 20px; top: 218px; width: 350px; color: var(--color-offwhite); font-size: 15px; line-height: 20px; }
 .scene { position: absolute; left: 31.875px; top: 346.5px; width: 326.25px; height: 326.25px; perspective: 1100px; perspective-origin: 50% 45%; isolation: isolate; }
 .rotator { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; border-radius: 0; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; touch-action: manipulation; transform-origin: 50% 50%; -webkit-tap-highlight-color: transparent; }
 .rotator:focus-visible { outline: 2px solid #fde100; outline-offset: 12px; }

@@ -20,6 +20,6 @@
   touch-action: manipulation;
 }
 .toggle[hidden] { display: none; }
-.toggle:is([data-screen='kickoff'], [data-screen='first'], [data-screen='halftime'], [data-screen='second'], [data-screen='fulltime']) { color: #242424; }
+.toggle:is([data-screen='kickoff'], [data-screen='first'], [data-screen='halftime'], [data-screen='second'], [data-screen='fulltime'], [data-screen='collecting'], [data-screen='summary'], [data-screen='thanks'], [data-screen='prize']) { color: #fff; }
 .toggle[data-screen='summary'] { top: calc(88px + env(safe-area-inset-top)); }
 .toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

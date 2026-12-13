@@ -281,7 +281,9 @@ svg { flex-shrink: 0; }
   .ticket-perspective { margin-inline: 0; }
 }
 @media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+  *:not([data-motion-opt-in='true']):not([data-motion-opt-in='true'] *),
+  *:not([data-motion-opt-in='true']):not([data-motion-opt-in='true'] *)::before,
+  *:not([data-motion-opt-in='true']):not([data-motion-opt-in='true'] *)::after { animation: none !important; scroll-behavior: auto !important; }
 }
 
 /* Reference-led mobile chrome: one quiet, simulated iOS status bar. */
@@ -295,14 +297,14 @@ svg { flex-shrink: 0; }
 .preview-tools { position: fixed; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 9; }
 .preview-tools .demo-toggle { position: static; min-height: 38px; padding: 8px 12px; border-radius: 5px; }
 
-.app-shell:is([data-screen='kickoff'], [data-screen='first'], [data-screen='halftime'], [data-screen='second'], [data-screen='fulltime']) .app-header { background: var(--color-yellow); }
-.app-shell:is([data-screen='kickoff'], [data-screen='first'], [data-screen='halftime'], [data-screen='second'], [data-screen='fulltime']) .ios-status-bar,
-.app-shell:is([data-screen='kickoff'], [data-screen='first'], [data-screen='halftime'], [data-screen='second'], [data-screen='fulltime']) .screen-back { color: var(--color-black); }
+.app-shell:is([data-screen='kickoff'], [data-screen='first'], [data-screen='halftime'], [data-screen='second'], [data-screen='fulltime'], [data-screen='collecting'], [data-screen='summary'], [data-screen='thanks'], [data-screen='prize']) .app-header { background: transparent; }
+.app-shell:is([data-screen='kickoff'], [data-screen='first'], [data-screen='halftime'], [data-screen='second'], [data-screen='fulltime'], [data-screen='collecting'], [data-screen='summary'], [data-screen='thanks'], [data-screen='prize']) .ios-status-bar,
+.app-shell:is([data-screen='kickoff'], [data-screen='first'], [data-screen='halftime'], [data-screen='second'], [data-screen='fulltime'], [data-screen='collecting'], [data-screen='summary'], [data-screen='thanks'], [data-screen='prize']) .screen-back { color: #fff; }
 .match-screen, .halftime-screen { padding: 0; gap: 0; }
-.match-screen > .match-header, .halftime-screen > .match-header { width: 100%; background: var(--color-yellow); color: #000; padding: 8px 48px 13px; box-shadow: 0 7px 13px #fde10030; z-index: 2; }
-.match-screen .match-header .eyebrow, .halftime-screen .match-header .eyebrow { color: #000; font-size: 9px; letter-spacing: 1px; }
+.match-screen > .match-header, .halftime-screen > .match-header { width: 100%; background: var(--color-black); color: #fff; padding: 8px 48px 13px; box-shadow: 0 7px 13px #00000030; z-index: 2; }
+.match-screen .match-header .eyebrow, .halftime-screen .match-header .eyebrow { color: #fff; font-size: 9px; letter-spacing: 1px; }
 .match-screen .match-clubs, .halftime-screen .match-clubs { justify-content: center; gap: 22px; margin: 8px 0 0; }
-.match-screen .club-placeholder, .halftime-screen .club-placeholder { color: #000; min-width: 44px; height: 37px; font-size: 18px; border: 0; }
+.match-screen .club-placeholder, .halftime-screen .club-placeholder { color: #fff; min-width: 44px; height: 37px; font-size: 18px; border: 0; }
 .match-screen .match-names, .halftime-screen .match-names { display: none; }
 .match-screen > .timer-block { margin: 90px 25px 24px; }
 .match-screen > .stadium { padding: 0 25px; margin: auto 0; }
@@ -376,10 +378,10 @@ svg { flex-shrink: 0; }
   .preview-tools { left: 50%; top: calc(100% + 12px); transform: translateX(-50%); }
 }
 .prototype-note, .product-placeholder > span { display: none; }
-.fulltime-screen > .match-header { position: absolute; inset: 0 0 auto; height: 90px; background: var(--color-yellow); color: #000; padding: 8px 45px; }
-.fulltime-screen .match-header .eyebrow { color: #000; font-size: 9px; }
+.fulltime-screen > .match-header { position: absolute; inset: 0 0 auto; height: 90px; background: var(--color-black); color: #fff; padding: 8px 45px; }
+.fulltime-screen .match-header .eyebrow { color: #fff; font-size: 9px; }
 .fulltime-screen .match-clubs { margin: 8px 0 0; justify-content: center; gap: 24px; }
-.fulltime-screen .club-placeholder { color: #000; border: 0; }
+.fulltime-screen .club-placeholder { color: #fff; border: 0; }
 .fulltime-screen .match-names { display: none; }
 
 /* Opening flow: the paper, ink and matchday composition of the supplied reference. */

@@ -33,10 +33,10 @@ export default function Intro({ onContinue }) {
   }, []);
 
   return <div ref={viewport} className={`${styles.viewport} ${introBody.variable}`}>
-    <section className={styles.canvas} data-node-id="41:10112" aria-label="Welcome to FanModus">
+    <section className={styles.canvas} data-node-id="1047:1047" aria-label="Welcome to FanModus">
       <Layer name="fans" className={styles.fans}><Image src={introAssets.fans} alt="" fill sizes="630px" priority draggable={false}/></Layer>
-      <button className={styles.clubBack} aria-label="Back to BVB menu" onClick={() => dispatch({ type: 'BACK' })} data-node-id="62:10152"><Image src={introAssets.bvb} alt="Borussia Dortmund" fill sizes="79px" priority/></button>
-      <div className={styles.brand} data-node-id="64:10629"><Image src={introAssets.vodafone} alt="Vodafone" width={19} height={19}/><span>Fan<span>Modus</span></span></div>
+      <button className={styles.clubBack} aria-label="Back to BVB menu" onClick={() => dispatch({ type: 'BACK' })} data-node-id="1047:1050"><Image src={introAssets.bvb} alt="Borussia Dortmund" fill sizes="79px" priority/></button>
+      <div className={styles.brand} data-node-id="1047:1051"><Image src={introAssets.vodafone} alt="Vodafone" width={19} height={19}/><span>Fan<span>Modus</span></span></div>
       <h1 className={styles.headline}>
         <Layer name="brushTop" as="span"><SvgAsset name="brushTop"/></Layer>
         <Layer name="brushMiddle" as="span"><SvgAsset name="brushMiddle"/></Layer>
@@ -46,9 +46,9 @@ export default function Intro({ onContinue }) {
         <Layer name="phone" as="span" className={styles.headlineText}>your phone.</Layer>
       </h1>
       <Layer name="underline"><SvgAsset name="underline"/></Layer>
-      <p className={styles.description} data-node-id="64:10638">Be part of the atmosphere, stay present and win exclusive prizes.</p>
+      <p className={styles.description} data-node-id="1047:1084">Be part of the atmosphere, stay present and win exclusive prizes.</p>
       <Layer name="arrow"><SvgAsset name="arrow"/></Layer>
-      <Layer name="cta"><motion.button className={styles.cta} whileTap={{ scale: 0.98 }} onClick={onContinue}><Image src={introAssets.paper} alt="" fill sizes="294px" priority draggable={false}/><span>Get started</span></motion.button></Layer>
+      <Layer name="cta" className={styles.ctaWrap}><motion.button className={styles.cta} whileTap={{ scale: 0.98 }} onClick={onContinue}><span className={styles.ctaTexture} aria-hidden="true"/><span>Get started</span><Image className={styles.ctaArrow} src={introAssets.ctaArrow} alt="" aria-hidden="true" width={39} height={30} draggable={false}/></motion.button></Layer>
     </section>
   </div>;
 }

@@ -9,7 +9,7 @@ import styles from './Onboarding.module.css';
 export default function Prizes() {
   const { dispatch } = useFanModus();
   const matchReady = () => dispatch({ type: 'NAVIGATE', screen: 'activation' });
-  return <><FigmaScreen nodeId="41:10114" label="Win FanModus prizes">
+  return <><FigmaScreen nodeId="1047:1005" label="Win FanModus prizes">
     <FigmaWordmark/>
     <FigmaLayer layer={design.crown} className={styles.decoration}>{design.crownParts.map((part, i) => <span className={styles.crownPart} key={i} style={{ left: part.left, top: part.top }}><FigmaSvg src={assets.crown[i]}/></span>)}</FigmaLayer>
     <FigmaLayer layer={design.title} as="h1" className={styles.prizeTitle}>Win prizes</FigmaLayer>
@@ -25,8 +25,7 @@ export default function Prizes() {
     <FigmaLayer layer={design.basketText} as="p" className={styles.categoryText}>BVB<br/>merch</FigmaLayer>
     <FigmaLayer layer={design.moreText} as="p" className={styles.categoryText}>And more</FigmaLayer>
     <FigmaLayer layer={design.allPrizes}><button className={styles.allPrizesButton} disabled>See all prizes</button></FigmaLayer>
-    <FigmaLayer layer={design.ready}><motion.button className={styles.readyButton} whileTap={{ scale: .98 }} onClick={matchReady}>Get match ready</motion.button></FigmaLayer>
-    <FigmaLayer layer={design.readyArrow}><button className={styles.arrowButton} onClick={matchReady} aria-label="Get match ready"><FigmaSvg src={assets.matchArrow}/></button></FigmaLayer>
+    <FigmaLayer layer={design.ready} className={styles.paperWrap}><motion.button className={styles.readyButton} aria-label="Get match ready" whileTap={{ scale: .98 }} onClick={matchReady}><span className={styles.paperTexture} aria-hidden="true"/><span>Get match ready</span><FigmaSvg src={assets.matchArrow}/></motion.button></FigmaLayer>
   </FigmaScreen>
   </>;
 }

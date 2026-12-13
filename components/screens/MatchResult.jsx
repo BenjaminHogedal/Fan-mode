@@ -1,6 +1,8 @@
 'use client';
 import Image from 'next/image';
 import localFont from 'next/font/local';
+import { useEffect, useState } from 'react';
+import { useReducedMotion } from 'motion/react';
 import { useFanModus, useFanModusClock } from '@/context/FanModusContext';
 import { formatTime } from '@/lib/fanmodus';
 import FigmaScreen, { FigmaSvg } from '@/components/ui/FigmaScreen';
@@ -12,6 +14,41 @@ const condensed = localFont({ src: [{ path: '../../public/fonts/barlow-condensed
 export function MatchSummary() {
   const { dispatch } = useFanModus();
   const { seconds, entries } = useFanModusClock();
+  const reducedMotion = useReducedMotion();
+  const [displayedEntries, setDisplayedEntries] = useState(0);
+  const [countedUp, setCountedUp] = useState(false);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setDisplayedEntries(entries);
+      setCountedUp(true);
+      return undefined;
+    }
+
+    let frame = 0;
+    let startedAt = 0;
+    const duration = 1500;
+    setDisplayedEntries(0);
+    setCountedUp(false);
+
+    const tick = (now) => {
+      if (!startedAt) startedAt = now;
+      const progress = Math.min((now - startedAt) / duration, 1);
+      const eased = 1 - (1 - progress) ** 3;
+      setDisplayedEntries(Math.round(entries * eased));
+
+      if (progress < 1) {
+        frame = window.requestAnimationFrame(tick);
+      } else {
+        setDisplayedEntries(entries);
+        setCountedUp(true);
+      }
+    };
+
+    frame = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(frame);
+  }, [entries, reducedMotion]);
+
   return <FigmaScreen nodeId="746:1331" label="Your match result">
     <div className={styles.resultBackground}><Image src="/images/result/background.webp" alt="" fill sizes="505px" priority/></div>
     <div className={styles.brushTop}><FigmaSvg src="/images/result/brush-top.svg"/></div>
@@ -19,12 +56,12 @@ export function MatchSummary() {
     <div className={styles.rays}><FigmaSvg src="/images/result/rays.svg"/></div>
     <div className={styles.ticketBlack}/>
     <button className={styles.close} onClick={() => dispatch({ type: 'NAVIGATE', screen: 'menu' })} aria-label="Back to BVB menu"><FigmaSvg src="/images/result/close.svg"/></button>
-    <div className={styles.ticket}><Image src="/images/result/ticket.png" alt="" fill sizes="216px" priority/></div>
+    <div className={styles.ticket} data-shine={countedUp}><Image src="/images/result/ticket.png" alt="" fill sizes="216px" priority/></div>
     <p className={styles.collected}>you have collected</p>
     <p className={styles.entriesLabel}>entries!</p>
     <div className={styles.paper}><Image src="/images/result/paper.webp" alt="" fill sizes="328px"/></div>
     <div className={styles.brushNumber}><FigmaSvg src="/images/result/brush-number.svg"/></div>
-    <strong className={styles.entries}>{entries}</strong>
+    <strong className={styles.entries} aria-label={`${entries} entries`}>{displayedEntries}</strong>
     <p className={`${styles.awesome} ${suez.className}`}>YOU ARE AWESOME!</p>
     <div className={styles.time}><span>Phone-free time</span><strong>{formatTime(seconds)}</strong></div>
     <button className={styles.resultCta} onClick={() => dispatch({ type: 'NAVIGATE', screen: 'thanks' })}><span>View your match ticket</span><FigmaSvg src="/images/result/arrow.svg"/></button>
