@@ -23,7 +23,7 @@ function TicketSurface({ back }) {
   </>;
 }
 
-export default function PrizeReveal({ ref }) {
+export default function PrizeReveal({ ref, drawStatus = null }) {
   const { session, dispatch } = useFanModus();
   const [back, setBack] = useState(session.ticketRevealed);
   const sound = useSound();
@@ -52,13 +52,14 @@ export default function PrizeReveal({ ref }) {
   useImperativeHandle(ref, () => ({ showWinner: () => flip(true) }));
 
   async function flip(demoWinner = false) {
-    if (flipping.current || session.currentScreen !== 'prize') return;
+    if (flipping.current || session.currentScreen !== 'prize' || (drawStatus === 'pending' && !demoWinner)) return;
     flipping.current = true;
     setBusy(true);
     const controller = new AbortController();
     lifetime.current = controller;
     const nextBack = demoWinner ? true : !back;
-    const winningReveal = nextBack && (demoWinner || winner);
+    const outcomeIsWinner = drawStatus === 'won' ? true : drawStatus === 'lost' ? false : winner;
+    const winningReveal = nextBack && (demoWinner || outcomeIsWinner);
     const timing = winningReveal ? WIN_TICKET_TIMING : TICKET_TIMING;
     // Normalize complete revolutions without changing the visible face.
     const from = back ? 180 : 0;
@@ -86,7 +87,8 @@ export default function PrizeReveal({ ref }) {
         },
         reveal: () => {
           setBack(nextBack);
-          if (demoWinner) setWinner(true);
+          if (demoWinner || drawStatus === 'won') setWinner(true);
+          else if (drawStatus === 'lost') setWinner(false);
           if (winningReveal) setWinReplay(value => value + 1);
           if (winningReveal) void sound.play('crowd', { restart: true });
           if (reduced) rotation.set(target);
@@ -119,13 +121,15 @@ export default function PrizeReveal({ ref }) {
     } }}/>)}</div>
     <div className={styles.club}><Image src="/images/post-match/bvb.webp" alt="Borussia Dortmund" width={93} height={93} priority/></div>
     {winner && back ? <motion.h1 key={`heading-${winReplay}`} className={`${styles.victoryHeadline} ${anton.className}`} initial={reduced ? false : { opacity: 0, y: 18, scale: 1.2, rotate: -6 }} animate={{ opacity: 1, y: 0, scale: 1, rotate: -3 }} transition={{ type: 'spring', duration: 0.5, bounce: 0.15 }}>YOU WON<span aria-hidden="true">.</span></motion.h1> : <h1 className={styles.title}>your match prize</h1>}
-    {!revealed && <p className={`${styles.instructions} ${inter.className}`}>Tap the ticket to reveal<br/>if you’ve won.</p>}
+    {!revealed && (drawStatus === 'pending' ? <p className={`${styles.instructions} ${styles.drawStatus} ${inter.className}`} role="status">The draw happens after the match – we&apos;ll show the result here.</p>
+      : drawStatus === 'won' || drawStatus === 'lost' ? <p className={`${styles.instructions} ${styles.drawStatus} ${inter.className}`} role="status">The draw is done – tap your ticket!</p>
+        : <p className={`${styles.instructions} ${inter.className}`}>Tap the ticket to reveal<br/>if you’ve won.</p>)}
     <div className={styles.scene} data-flipping={busy} data-winner={winner}>
       <motion.div className={styles.atmosphere} aria-hidden="true" initial={false} style={{ opacity: 0 }} animate={atmosphere}><span/><span/><span/></motion.div>
       <motion.div className={styles.impactRing} aria-hidden="true" initial={false} style={{ opacity: 0 }} animate={pulse}/>
       <motion.div className={styles.lift} initial={false} animate={lift}>
-      <motion.button type="button" className={styles.rotator} onClick={() => flip()} aria-disabled={busy} aria-busy={busy} aria-pressed={back} aria-label={back ? 'Turn ticket back to the front' : 'Turn ticket over to reveal your match prize'}
-        initial={false} style={{ rotateY: reduced ? 0 : rotation }}>
+      <motion.button type="button" className={styles.rotator} onClick={() => flip()} disabled={busy || drawStatus === 'pending'} aria-disabled={busy || drawStatus === 'pending'} aria-busy={busy} aria-pressed={back} aria-label={drawStatus === 'pending' ? 'Ticket unavailable while the draw is pending' : back ? 'Turn ticket back to the front' : 'Turn ticket over to reveal your match prize'}
+        initial={false} style={{ rotateY: reduced ? 0 : rotation, opacity: drawStatus === 'pending' && !revealed ? 0.55 : 1 }}>
         <div className={`${styles.face} ${styles.front}`} aria-hidden={back} style={reduced && back ? { visibility: 'hidden' } : undefined}>
           <TicketSurface/>
           <div className={styles.sheenClip} aria-hidden="true"><motion.div className={styles.sheen} initial={false} style={{ opacity: 0, x: '-130%' }} animate={sheen}/></div>

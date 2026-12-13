@@ -1,0 +1,24 @@
+.backdrop { position: fixed; z-index: 90; inset: 0; display: grid; place-items: end center; padding: 0 12px env(safe-area-inset-bottom); background: #000b; backdrop-filter: blur(2px); }
+.card { position: relative; width: min(100%, 346px); height: 508px; min-height: 0; display: flex; flex-direction: column; align-items: center; overflow: hidden; padding: 0; border: 0; border-radius: 16px; background: #111; color: #fff; box-shadow: 0 24px 72px #000b; }
+.close { position: absolute; z-index: 2; top: 22px; right: 14px; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; background: transparent; }
+.close img { width: 32px; height: 32px; }
+.ticketArt { position: absolute; left: 50%; top: 49px; width: 135px; height: 90px; display: grid; place-items: center; margin: 0; transform: translateX(-50%); }
+.ticketArt > img { z-index: 1; object-fit: contain; filter: drop-shadow(0 4px 11px #fde1008a); }
+.rays { position: absolute; z-index: 0; top: -65px; left: 50%; width: 220px; height: 220px; opacity: .8; transform: translateX(-50%); }
+.rays img { transform: scale(.692); transform-origin: top left; }
+.card h1 { position: absolute; top: 174px; left: 0; z-index: 1; width: 100%; margin: 0; color: #fff; font: 400 50px/1 var(--font-display), sans-serif; text-align: center; white-space: nowrap; }
+.earned { position: absolute; top: 218px; left: 0; width: 100%; color: var(--color-yellow); font: 400 100px/1 var(--font-display), sans-serif; text-align: center; }
+.card h2 { position: absolute; top: 329px; left: 0; width: 100%; margin: 0; color: #fff; font: 400 36px/1 var(--font-display), sans-serif; text-align: center; }
+.since { position: absolute; top: 372px; left: 0; width: 100%; margin: 0; color: var(--color-offwhite); font: 400 16px/1.3 var(--font-body), sans-serif; text-align: center; }
+.timeAway { position: absolute; top: 250px; left: 20px; right: 20px; max-width: 306px; min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0; color: #fff; font: 500 22px/1.3 var(--font-label), sans-serif; text-align: center; }
+.timeAway strong { display: block; margin-top: 10px; color: var(--color-yellow); font: 400 64px/.95 var(--font-display), sans-serif; }
+.backToMatch { position: absolute; left: 32px; top: 430px; width: 282px; height: 61px; min-height: 0; margin: 0; padding: 8px 14px; border-radius: 10px; background: var(--color-yellow); color: var(--color-black); font: 400 30px/1 var(--font-display), sans-serif; text-transform: uppercase; }
+.backToMatch:focus-visible, .close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 360px) {
+  .card { height: min(508px, calc(100dvh - 40px)); }
+  .card h1 { top: 34.25%; font-size: clamp(36px, 12vw, 50px); }
+  .earned { top: 42.9%; font-size: clamp(80px, 25vw, 100px); }
+  .card h2 { top: 64.8%; font-size: clamp(27px, 9.5vw, 36px); }
+  .since { top: 73.2%; }
+  .backToMatch { top: auto; bottom: 17px; left: 9.25%; width: 81.5%; font-size: clamp(22px, 8vw, 30px); }
+}

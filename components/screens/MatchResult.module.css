@@ -2,10 +2,12 @@
 .resultBackground img, .thanksBackground img, .ticket img, .paper img { object-fit: cover; }
 .brushTop { position: absolute; left: 69.4715px; top: 313.479px; width: 256.087px; height: 54.073px; overflow: clip; transform: rotate(178.72deg); }
 .brushBottom { position: absolute; left: 69.4675px; top: 479.6025px; width: 264.723px; height: 75.358px; overflow: clip; transform: rotate(178.72deg); }
-.rays { position: absolute; left: 52px; top: 79px; width: 293px; height: 293px; }
+.rays { position: absolute; left: 52px; top: 79px; width: 293px; height: 293px; transform-origin: center; animation: spinResultRays 24s linear infinite; }
 .rays img { transform: scale(.92138365); transform-origin: top left; }
 .ticketBlack { position: absolute; left: 155.4885px; top: 196.096px; width: 83px; height: 33px; background: #000; transform: rotate(-11.74deg); }
-.ticket { position: absolute; left: 87px; top: 142px; width: 215.625px; height: 143.75px; }
+.ticket { position: absolute; left: 87px; top: 142px; width: 215.625px; height: 143.75px; overflow: hidden; }
+.ticket::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(110deg, transparent 0 38%, #ffffffed 49%, #ffffff30 55%, transparent 66%); background-size: 250% 100%; clip-path: polygon(3% 26%, 92% 0, 100% 75%, 10% 100%); }
+.ticket[data-shine='true']::after { animation: ticketShine 1s .12s ease-out both; }
 .close { position: absolute; left: 343px; top: 47px; width: 32px; height: 32px; padding: 0; background: transparent; }
 .collected, .entriesLabel, .entries { position: absolute; margin: 0; font-family: var(--font-display), sans-serif; font-weight: 400; text-align: center; color: #fff; }
 .collected { left: 0; top: 313px; width: 391px; font-size: 32px; line-height: 65px; }
@@ -13,6 +15,7 @@
 .paper { position: absolute; left: 34.2765px; top: 573.356px; width: 328px; height: 87px; transform: rotate(-10.95deg); }
 .brushNumber { position: absolute; left: 76.2345px; top: 355.6355px; width: 248.915px; height: 152.821px; overflow: clip; transform: rotate(-179.3deg); }
 .entries { left: 0; top: 438.5px; width: 390px; transform: translateY(-50%); font-size: 192px; line-height: normal; color: #fde100; }
+@keyframes ticketShine { 0% { opacity: 0; background-position: -180% center; } 22% { opacity: .9; } 100% { opacity: 0; background-position: 180% center; } }
 .awesome { position: absolute; left: 41.557px; top: 589.275px; width: 310.646px; height: 66.89px; display: flex; align-items: center; justify-content: center; margin: 0; transform: rotate(-11.89deg); color: #000; font-size: 28px; line-height: normal; text-align: center; }
 .time { position: absolute; left: 30px; top: 706px; width: 325px; display: flex; align-items: center; justify-content: space-between; border: 1px solid #f2efe540; border-radius: 16px; padding: 8px 32px; background: #000; color: #fff; }
 .time span { font-size: 16px; line-height: normal; }
@@ -22,6 +25,8 @@
 .thanksBackground { position: absolute; left: -46px; top: -11px; width: 481px; height: 855px; }
 .rings { position: absolute; left: 45.25px; top: 44px; width: 292.5px; height: 292.5px; transform-origin: center; animation: spinRings 40s linear infinite; pointer-events: none; }
 @keyframes spinRings { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes spinResultRays { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rays { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .rings { animation: none; } }
 .club { position: absolute; left: 145.25px; top: 144px; width: 93px; height: 93px; padding: 0; background: transparent; }
 .thanksTitle { position: absolute; left: 0; top: 306.5px; width: 390px; margin: 0; font-family: var(--font-display), sans-serif; font-size: 56px; font-weight: 400; line-height: 65px; letter-spacing: 0; text-align: center; color: #fff; }

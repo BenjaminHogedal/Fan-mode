@@ -1,5 +1,5 @@
-.gradient { position: absolute; inset: 0 0 auto; height: 150px; background: linear-gradient(to bottom, #fde100 82.692%, rgba(0, 0, 0, 0) 100%); }
-.match { position: absolute; left: 104px; top: 46px; width: 176px; height: 62px; color: #000; }
+.gradient { position: absolute; inset: 0 0 auto; height: 150px; background: linear-gradient(to bottom, var(--color-black) 82.692%, rgba(0, 0, 0, 0) 100%); }
+.match { position: absolute; left: 104px; top: 46px; width: 176px; height: 62px; color: #fff; }
 .match img { position: absolute; top: 0; object-fit: contain; }
 .match img:first-child { left: 0; }
 .match img:last-child { left: 114px; }

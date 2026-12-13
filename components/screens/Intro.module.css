@@ -32,7 +32,9 @@
 .headline { margin: 0; font-family: var(--font-display), sans-serif; font-weight: 400; font-size: 57.6px; line-height: 69px; letter-spacing: 0; color: #000; }
 .headlineText { display: flex; align-items: center; justify-content: center; color: #000; font-size: inherit; line-height: inherit; white-space: nowrap; }
 .description { position: absolute; left: 76px; top: 561.475952px; width: 238px; margin: 0; font-family: var(--font-intro-body), sans-serif; font-size: 18px; font-weight: 500; line-height: 23px; letter-spacing: 0; color: #fff; }
-.cta { position: relative; display: flex; align-items: center; justify-content: center; width: 294px; height: 84px; padding: 20px 42px 14px 43px; background: none; color: #000; border: 0; border-radius: 0; font-family: var(--font-display), sans-serif; font-size: 42px; font-weight: 400; line-height: 50px; letter-spacing: 0; white-space: nowrap; }
-.cta img { object-fit: cover; pointer-events: none; }
-.cta > span { position: relative; }
+.ctaWrap { display: flex; align-items: center; justify-content: center; }
+.cta { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; width: 294px; height: 66px; padding: 20px 42px 14px 43px; background: none; color: #000; border: 0; border-radius: 0; font-family: var(--font-display), sans-serif; font-size: 36px; font-weight: 400; line-height: 42px; letter-spacing: 0; white-space: nowrap; }
+.ctaTexture { position: absolute; z-index: 0; inset: 0; background: url('/images/intro/get-started-paper.webp') center / cover no-repeat; pointer-events: none; }
+.cta > span:not(.ctaTexture), .cta > :global(img) { position: relative; z-index: 1; flex: none; }
+.cta > .ctaArrow { position: relative; width: 39px; height: 30px; object-fit: contain; transform: rotate(4.91deg); }
 .cta:focus-visible { outline-offset: 3px; }

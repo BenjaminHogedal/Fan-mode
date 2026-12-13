@@ -1,6 +1,7 @@
 'use client';
 import { createContext, useContext, useEffect, useMemo, useReducer, useState } from 'react';
 import { initialSession, sessionReducer, restoreSession, elapsedSeconds, STORAGE_KEY } from '@/lib/fanmodus';
+import { ensureAnonSession } from '@/lib/supabase';
 
 const FanModusContext = createContext(null);
 const FanModusClockContext = createContext(null);
@@ -10,6 +11,16 @@ export function FanModusProvider({ children, match }) {
   const [wallNow, setNow] = useState(0);
   const now = wallNow + (session.demoTimeOffsetMs ?? 0);
   const [storageWarning, setStorageWarning] = useState(false);
+  const [supabaseAuthReady, setSupabaseAuthReady] = useState(false);
+  const [supabaseUserId, setSupabaseUserId] = useState(null);
+  useEffect(() => {
+    let active = true;
+    ensureAnonSession()
+      .then((authSession) => { if (active) setSupabaseUserId(authSession.user.id); })
+      .catch((error) => { console.error('[Supabase] Anonymous sign-in failed; the app will continue.', error); })
+      .finally(() => { if (active) setSupabaseAuthReady(true); });
+    return () => { active = false; };
+  }, []);
   useEffect(() => {
     const restore = setTimeout(() => {
       const query = new URLSearchParams(window.location.search);
@@ -36,7 +47,7 @@ export function FanModusProvider({ children, match }) {
   const seconds = elapsedSeconds(session, now);
   // Clock ticks only notify consumers that display time; navigation and overlays
   // retain their context value until the session itself changes.
-  const value = useMemo(() => ({ session, dispatch, ready, storageWarning, match }), [session, ready, storageWarning, match]);
+  const value = useMemo(() => ({ session, dispatch, ready, storageWarning, match, supabaseAuthReady, supabaseUserId }), [session, ready, storageWarning, match, supabaseAuthReady, supabaseUserId]);
   const clock = useMemo(() => ({ now, seconds, entries: Math.floor(seconds / 60) }), [now, seconds]);
   return <FanModusContext.Provider value={value}><FanModusClockContext.Provider value={clock}>{children}</FanModusClockContext.Provider></FanModusContext.Provider>;
 }
